@@ -1,0 +1,3 @@
+- [Monorepo init](monorepo-init.md) — on-disk shape of the Pird monorepo as of 2026-06-14: service folders, schema.sql, CONTRIBUTING.md in place; no service code yet.
+- [HTTP-only rule](http-only-rule.md) — services never import each other's code; only HTTP via env-var URLs. The hardest cross-cutting rule.
+- [Builder handoff](builder-handoff.md) — what each of the four builder agents needs to do next, called out at init time so they don't re-derive env-var names, table schemas, or service boundaries.

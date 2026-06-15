@@ -1,0 +1,30 @@
+version: '3'
+
+services:
+  web:
+    image: chatwoot/chatwoot:latest
+    entrypoint: docker/entrypoints/rails.sh
+    command: bundle exec rails s -p 3000 -b 0.0.0.0
+    ports:
+      - '3000:3000'
+    environment:
+      - SECRET_KEY_BASE=replace-with-a-long-random-string
+      - FRONTEND_URL=https://studio.mysite.com/chatwoot
+      - FORCE_SSL=true
+      - POSTGRES_HOST=postgres
+      - POSTGRES_USERNAME=postgres
+      - POSTGRES_PASSWORD=postgres
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:12
+    environment:
+      - POSTGRES_DB=chatwoot
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+
+  redis:
+    image: redis:alpine
